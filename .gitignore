@@ -2,7 +2,10 @@
 .venv/
 **/.DS_Store
 **/python-version
-
+*.WAV
+*.wav
+*.MP4
+*.mp4
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

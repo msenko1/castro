@@ -953,8 +953,8 @@ gay,gay,mission_res,castro,res,11/14/2025,13:00:11,0,1,476
 fun,fun,mission_res,mission,res,11/14/2025,13:00:11,0,2,476
 gay,gay,mission_res,castro,res,11/14/2025,13:00:49,0,1,477
 cultural,cultural,mission_res,mission,res,11/14/2025,13:00:49,0,2,477
-gay,gay,mission_res,castro,vis,11/14/2025,20:45:05,0,1,478
-food,food,mission_res,mission,vis,11/14/2025,20:45:05,0,2,478
+gay,gay,castro_vis,castro,vis,11/14/2025,20:45:05,0,1,478
+food,food,castro_vis,mission,vis,11/14/2025,20:45:05,0,2,478
 multitude,multitude,castro_vis,castro,vis,11/14/2025,20:46:12,0,1,479
 burrito,burrito,castro_vis,mission,vis,11/14/2025,20:46:12,0,2,479
 gay,gay,castro_vis,castro,vis,11/14/2025,20:46:31,0,1,480
@@ -1113,8 +1113,8 @@ joyous,joyous,castro_vis,castro,vis,11/14/2025,21:35:00,0,1,556
 chaotic,chaotic,castro_vis,mission,vis,11/14/2025,21:35:00,0,2,556
 gay,gay,castro_vis,castro,vis,11/14/2025,21:36:48,0,1,557
 fun,fun,castro_vis,mission,vis,11/14/2025,21:36:48,0,2,557
-gay,gay,castro_vis,castro,res,11/14/2025,13:32:35,0,1,558
-cozy,cozy,castro_vis,mission,res,11/14/2025,13:32:35,0,2,558
+gay,gay,castro_res,castro,res,11/14/2025,13:32:35,0,1,558
+cozy,cozy,castro_res,mission,res,11/14/2025,13:32:35,0,2,558
 gay,gay,castro_res,castro,res,11/14/2025,13:35:49,0,1,559
 washed,washed,castro_res,mission,res,11/14/2025,13:35:49,1,2,559
 colorful,colorful,castro_res,castro,res,11/14/2025,13:37:34,0,1,560

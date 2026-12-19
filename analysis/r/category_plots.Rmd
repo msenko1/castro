@@ -54,7 +54,14 @@ palette_25 <- c(
 ## Read and arrange data
 
 ```{r data,echo=FALSE,message=FALSE}
-df.all <- read_csv("../../data/processed/micro_unigram.csv") 
+df.all <- read_csv("../../data/processed/micro_unigram.csv") %>% 
+  mutate(fieldsite = recode(fieldsite,
+                            "castro_res" = "Castro",
+                            "castro_vis" = "Castro",
+                            "mission_res" = "Mission",
+                            "marina_res"="Marina"))
+
+glimpse(df.all)
 
 category_levels <- sort(unique(df.all$category))
 
@@ -93,6 +100,16 @@ df.marina <- df.all %>%
   mutate(avg_prop = mean(prop)) %>%
   ungroup() %>%
   mutate(category = fct_reorder(category, avg_prop))
+
+df.castro %>% 
+  distinct(category, avg_prop)
+
+df.mission %>% 
+  distinct(category, avg_prop)
+
+
+df.marina %>% 
+  distinct(category, avg_prop)
 ```
 
 ## Castro Plots
@@ -112,15 +129,11 @@ plot.castro <- df.castro %>%
        y = "Fieldsite",
        subtitle = "Only categories greater than 4% receive labels") +
   guides(fill = guide_legend(ncol = 2)) + 
-  scale_y_discrete(labels = c("castro_res" = "Castro Residents",
-                              "castro_vis" = "Castro Visitors",
-                              "marina_res" = "Marina",
-                              "mission_res" = "Mission")) +
   scale_fill_manual(values = palette_named)
 
 plot.castro
 
-ggsave("../../output/figures/castro_all_fieldsite.png")
+ggsave("../../output/figures/castro_all_fieldsite2.png")
 
 # df.all %>% 
 #   filter(response_site == "castro",
@@ -135,26 +148,26 @@ ggsave("../../output/figures/castro_all_fieldsite.png")
 #        x = "Proportion",
 #        y = "Fieldsite")
 
-df.castro %>% 
-  filter(fieldsite %in% c("castro_res", "castro_vis")) %>% 
-  ggplot(aes(x = prop,
-             y = fieldsite,
-             fill = category)) +
-  geom_col(position = "stack") +
-  geom_text(aes(label = ifelse(prop > 0.04, as.character(category), "")),
-            position = position_stack(vjust = 0.5), 
-            size = 3.5, color = "black") +
-  coord_flip() +
-  labs(title = "Castro Responses by Castro Participant Type",
-       x = "Proportion",
-       y = "Fieldsite",
-       subtitle = "Only categories greater than 4% receive labels") +
-  guides(fill = guide_legend(ncol = 2)) + 
-  scale_y_discrete(labels = c("castro_res" = "Castro Residents",
-                              "castro_vis" = "Castro Visitors")) +
-  scale_fill_manual(values = palette_named)
-
-ggsave("../../output/figures/castro_within.png")
+# df.castro %>% 
+#   filter(fieldsite %in% c("castro_res", "castro_vis")) %>% 
+#   ggplot(aes(x = prop,
+#              y = fieldsite,
+#              fill = category)) +
+#   geom_col(position = "stack") +
+#   geom_text(aes(label = ifelse(prop > 0.04, as.character(category), "")),
+#             position = position_stack(vjust = 0.5), 
+#             size = 3.5, color = "black") +
+#   coord_flip() +
+#   labs(title = "Castro Responses by Castro Participant Type",
+#        x = "Proportion",
+#        y = "Fieldsite",
+#        subtitle = "Only categories greater than 4% receive labels") +
+#   guides(fill = guide_legend(ncol = 2)) + 
+#   scale_y_discrete(labels = c("castro_res" = "Castro Residents",
+#                               "castro_vis" = "Castro Visitors")) +
+#   scale_fill_manual(values = palette_named)
+# 
+# ggsave("../../output/figures/castro_within.png")
 ```
 ## Mission Plots
 
@@ -173,14 +186,11 @@ plot.mission <- df.mission %>%
        y = "Fieldsite",
        subtitle = "Only categories greater than 4% receive labels") +
   guides(fill = guide_legend(ncol = 2)) + 
-  scale_y_discrete(labels = c("castro_res" = "Castro Residents",
-                              "castro_vis" = "Castro Visitors",
-                              "mission_res" = "Mission")) +
   scale_fill_manual(values = palette_named)
 
 plot.mission
 
-ggsave("../../output/figures/mission_all_fieldsite.png")
+ggsave("../../output/figures/mission_all_fieldsite2.png")
 
 # df.all %>% 
 #   filter(response_site == "mission",
@@ -213,14 +223,11 @@ plot.marina <- df.marina %>%
        y = "Fieldsite",
        subtitle = "Only categories greater than 4% receive labels") +
   guides(fill = guide_legend(ncol = 2)) + 
-  scale_y_discrete(labels = c("castro_res" = "Castro Residents",
-                              "castro_vis" = "Castro Visitors",
-                              "marina_res" = "Marina")) +
   scale_fill_manual(values = palette_named)
 
 plot.marina
 
-ggsave("../../output/figures/marina_all_fieldsite.png")
+ggsave("../../output/figures/marina_all_fieldsite2.png")
 
 # df.all %>% 
 #   filter(response_site == "marina",

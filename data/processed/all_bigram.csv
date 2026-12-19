@@ -476,7 +476,7 @@ pair_id,fieldsite,clean_response1,category1,response_site1,clean_response2,categ
 475,mission_res,gay,gay,castro,home,community,mission,11/14/2025,12:58:28
 476,mission_res,gay,gay,castro,fun,fun,mission,11/14/2025,13:00:11
 477,mission_res,gay,gay,castro,cultural,diverse,mission,11/14/2025,13:00:49
-478,mission_res,gay,gay,castro,food,food,mission,11/14/2025,20:45:05
+478,castro_vis,gay,gay,castro,food,food,mission,11/14/2025,20:45:05
 479,castro_vis,multitude,diverse,castro,burrito,food,mission,11/14/2025,20:46:12
 480,castro_vis,gay,gay,castro,latino,latino,mission,11/14/2025,20:46:31
 481,castro_vis,fun,fun,castro,latino,latino,mission,11/14/2025,20:47:13
@@ -556,7 +556,7 @@ pair_id,fieldsite,clean_response1,category1,response_site1,clean_response2,categ
 555,castro_vis,fabulous,gay,castro,cool,nice,mission,11/14/2025,21:33:52
 556,castro_vis,joyous,fun,castro,chaotic,chaotic,mission,11/14/2025,21:35:00
 557,castro_vis,gay,gay,castro,fun,fun,mission,11/14/2025,21:36:48
-558,castro_vis,gay,gay,castro,cozy,nice,mission,11/14/2025,13:32:35
+558,castro_res,gay,gay,castro,cozy,nice,mission,11/14/2025,13:32:35
 559,castro_res,gay,gay,castro,washed,normative,mission,11/14/2025,13:35:49
 560,castro_res,colorful,diverse,castro,grungy,gritty,mission,11/14/2025,13:37:34
 561,castro_res,eclectic,special,castro,flavorful,diverse,mission,11/14/2025,13:38:34

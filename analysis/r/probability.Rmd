@@ -96,6 +96,18 @@ df.fwd %>%
                               "mission" = "Mission"))
 
 ggsave("../../output/figures/fun_adequation.png")
+
+df.fwd %>% 
+  filter(category1 == "fun",
+         response_site2 == "mission") %>% 
+  group_by(category2) %>%
+  summarize(avg_prob = mean(probability))
+
+df.fwd %>% 
+  filter(category1 == "fun",
+         response_site2 == "marina") %>% 
+  group_by(category2) %>%
+  summarize(avg_prob = mean(probability))
 ```
 
 ```{r adequation - diversity, message=FALSE,echo=FALSE}
@@ -124,6 +136,18 @@ df.fwd %>%
                               "mission" = "Mission"))
 
 ggsave("../../output/figures/diversity_adequation.png")
+
+df.fwd %>% 
+  filter(category1 == "diverse",
+         response_site2 == "mission") %>% 
+  group_by(category2) %>%
+  summarize(avg_prob = mean(probability))
+
+df.fwd %>% 
+  filter(category1 == "diverse",
+         response_site2 == "marina") %>% 
+  group_by(category2) %>%
+  summarize(avg_prob = mean(probability))
 ```
 
 ```{r differentiation - gay, message=FALSE,echo=FALSE}
@@ -152,6 +176,19 @@ df.fwd %>%
                               "mission" = "Mission"))
 
 ggsave("../../output/figures/gay_differentiation.png")
+
+df.fwd %>% 
+  filter(category1 == "gay",
+         response_site2 == "mission") %>% 
+  group_by(category2) %>%
+  summarize(avg_prob = mean(probability))
+
+df.fwd %>% 
+  filter(category1 == "gay",
+         response_site2 == "marina") %>% 
+  group_by(category2) %>%
+  summarize(avg_prob = mean(probability))
+
 ```
 
 ```{r differentation - latino, message=FALSE,echo=FALSE}

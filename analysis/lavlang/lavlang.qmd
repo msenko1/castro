@@ -1,0 +1,30 @@
+---
+title: "lavlang"
+author: "Michael Senko"
+format: pdf
+---
+
+# Data Preparation #
+
+```{r load packages, echo=FALSE, message=FALSE, warning=FALSE}
+library(tidyverse)
+library("knitr")
+library("ggeffects")
+library("lme4")
+library("emmeans")
+library("broom.mixed")
+library("car")
+library("patchwork")
+library("performance")
+```
+
+
+```{r}
+df.castro <- read_csv("../data/processed/micro_unigram.csv")
+
+df.castro |> 
+    group_by(category) |>
+    summarise(n = n()) |>
+    kable()
+```
+

@@ -953,8 +953,8 @@ index,response,clean_response,fieldsite,response_site,participants,date,collect_
 951,fun,fun,mission_res,mission,res,11/14/2025,13:00:11,0.0,2,476,fun
 952,gay,gay,mission_res,castro,res,11/14/2025,13:00:49,0.0,1,477,gay
 953,cultural,cultural,mission_res,mission,res,11/14/2025,13:00:49,0.0,2,477,diverse
-954,gay,gay,mission_res,castro,vis,11/14/2025,20:45:05,0.0,1,478,gay
-955,food,food,mission_res,mission,vis,11/14/2025,20:45:05,0.0,2,478,food
+954,gay,gay,castro_vis,castro,vis,11/14/2025,20:45:05,0.0,1,478,gay
+955,food,food,castro_vis,mission,vis,11/14/2025,20:45:05,0.0,2,478,food
 956,multitude,multitude,castro_vis,castro,vis,11/14/2025,20:46:12,0.0,1,479,diverse
 957,burrito,burrito,castro_vis,mission,vis,11/14/2025,20:46:12,0.0,2,479,food
 958,gay,gay,castro_vis,castro,vis,11/14/2025,20:46:31,0.0,1,480,gay
@@ -1113,8 +1113,8 @@ index,response,clean_response,fieldsite,response_site,participants,date,collect_
 1111,chaotic,chaotic,castro_vis,mission,vis,11/14/2025,21:35:00,0.0,2,556,chaotic
 1112,gay,gay,castro_vis,castro,vis,11/14/2025,21:36:48,0.0,1,557,gay
 1113,fun,fun,castro_vis,mission,vis,11/14/2025,21:36:48,0.0,2,557,fun
-1114,gay,gay,castro_vis,castro,res,11/14/2025,13:32:35,0.0,1,558,gay
-1115,cozy,cozy,castro_vis,mission,res,11/14/2025,13:32:35,0.0,2,558,nice
+1114,gay,gay,castro_res,castro,res,11/14/2025,13:32:35,0.0,1,558,gay
+1115,cozy,cozy,castro_res,mission,res,11/14/2025,13:32:35,0.0,2,558,nice
 1116,gay,gay,castro_res,castro,res,11/14/2025,13:35:49,0.0,1,559,gay
 1117,washed,washed,castro_res,mission,res,11/14/2025,13:35:49,1.0,2,559,normative
 1118,colorful,colorful,castro_res,castro,res,11/14/2025,13:37:34,0.0,1,560,diverse

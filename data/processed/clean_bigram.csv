@@ -476,7 +476,7 @@ mission_res,euphemism,latino,castro,mission,0,0,11/14/2025,12:56:42
 mission_res,gay,home,castro,mission,0,0,11/14/2025,12:58:28
 mission_res,gay,fun,castro,mission,0,0,11/14/2025,13:00:11
 mission_res,gay,cultural,castro,mission,0,0,11/14/2025,13:00:49
-mission_res,gay,food,castro,mission,0,0,11/14/2025,20:45:05
+castro_vis,gay,food,castro,mission,0,0,11/14/2025,20:45:05
 castro_vis,multitude,burrito,castro,mission,0,0,11/14/2025,20:46:12
 castro_vis,gay,latino,castro,mission,0,0,11/14/2025,20:46:31
 castro_vis,fun,latino,castro,mission,0,0,11/14/2025,20:47:13
@@ -556,7 +556,7 @@ castro_vis,alive,festive,castro,mission,0,0,11/14/2025,21:33:24
 castro_vis,fabulous,cool,castro,mission,0,0,11/14/2025,21:33:52
 castro_vis,joyous,chaotic,castro,mission,0,0,11/14/2025,21:35:00
 castro_vis,gay,fun,castro,mission,0,0,11/14/2025,21:36:48
-castro_vis,gay,cozy,castro,mission,0,0,11/14/2025,13:32:35
+castro_res,gay,cozy,castro,mission,0,0,11/14/2025,13:32:35
 castro_res,gay,washed,castro,mission,0,1,11/14/2025,13:35:49
 castro_res,colorful,grungy,castro,mission,0,1,11/14/2025,13:37:34
 castro_res,eclectic,flavorful,castro,mission,0,0,11/14/2025,13:38:34
