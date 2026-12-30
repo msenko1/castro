@@ -1,0 +1,171 @@
+---
+title: "Conditional responses"
+output:
+  html_document:
+    code_folding: hide
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE)
+library(tidyverse)
+library(BayesFactor)
+library(here)
+library(knitr)
+set.seed(12131)  
+
+df <- read.csv(here("..", "..", "data", "processed", "micro_unigram.csv"))
+
+# one row per participant
+pairs <- df %>%
+  mutate(slot = if_else(response_site == "castro", "castro", "other")) %>%
+  pivot_wider(id_cols = c(fieldsite, pair_id), names_from = slot,
+              values_from = c(category, response_site, order))
+
+cats <- unique(df$category)
+
+# helper functions
+
+# 95% confidence interval: "median [2.5%, 97.5%]"
+ci <- function(x, d = 2) sprintf(paste0("%.", d, "f [%.", d, "f, %.", d, "f]"),
+                                 median(x), quantile(x, .025), quantile(x, .975))
+
+# estimate with confidence interval, plus P(value > 1)
+post <- function(x) tibble(estimate = ci(x), p = mean(x > 1))
+
+# Dirichlet posterior draws of category probabilities
+dir_draws <- function(x, n = 4000) {
+  k <- table(factor(x, cats))
+  p <- matrix(rgamma(n * length(k), k + 0.5), ncol = length(k), byrow = TRUE)
+  p / rowSums(p)
+}
+
+# posterior draws of lift for Castro answer a and other answer b
+lift_draws <- function(d, a, b, n = 4000) {
+  x <- d$category_castro; y <- d$category_other
+  k <- c(sum(x == a & y == b), sum(x == a & y != b), sum(x != a & y == b), sum(x != a & y != b))
+  g <- matrix(rgamma(4 * n, k + 0.5), ncol = 4, byrow = TRUE)
+  g[, 1] * rowSums(g) / ((g[, 1] + g[, 2]) * (g[, 1] + g[, 3]))
+}
+
+# participants describing `hood`, from `site`, with the Castro in position `ord`
+grp <- function(hood, site, ord = 1)
+  filter(pairs, response_site_other == hood, fieldsite == site, order_castro == ord)
+
+insiders <- c(marina = "marina_res", mission = "mission_res")
+
+# Bayes factor for H1 = "the two groups' category distributions differ",
+# plus per-category change (group 2 minus group 1, in percentage points)
+compare_dist <- function(x, g) {
+  gs <- sort(unique(g))
+  bf <- contingencyTableBF(table(x, g), sampleType = "indepMulti", fixedMargin = "cols")
+  d  <- 100 * (dir_draws(x[g == gs[2]]) - dir_draws(x[g == gs[1]]))
+  list(BF10   = extractBF(bf)$bf,
+       shifts = tibble(category = cats, change = apply(d, 2, ci, d = 1),
+                       P_above = colMeans(d > 0)))
+}
+
+by_order <- function(site, hood)
+  with(filter(df, fieldsite == site, response_site == hood), compare_dist(category, order))
+by_group <- function(hood, g1, g2)
+  with(filter(df, response_site == hood, order == 2, fieldsite %in% c(g1, g2)),
+       compare_dist(category, fieldsite))
+by_next <- function(site)
+  with(filter(pairs, fieldsite == site), compare_dist(category_castro, response_site_other))
+
+# word pairs examined throughout [UPDATE THIS WITH MORE PAIRS AS NEEDED]
+targets <- tribble(
+  ~hood,     ~a,    ~b,
+  "marina",  "gay", "normative",
+  "marina",  "gay", "gentrified",
+  "mission", "gay", "latino",
+  "mission", "fun", "fun"
+)
+label <- function(hood, a, b) sprintf("%s → %s (%s)", a, b, hood)
+```
+
+## Design Check
+
+Cell count per group, comparison neighborhood, and Castro position. 
+
+```{r}
+pairs %>%
+  count(fieldsite, response_site_other, order_castro) %>%
+  kable(col.names = c("Group", "Other neighborhood", "Castro position", "n"))
+```
+
+## Lift
+
+Lift is how much more often a word pair occurs than base rates predict: 1 = no association, 2 = twice as often. *Both* gives the raw count of the pair.
+
+```{r}
+lift_table <- function(hood, a, b) pairs %>%
+  filter(response_site_other == hood) %>%
+  group_by(fieldsite, order_castro) %>%
+  summarise(n = n(),
+            both = sum(category_castro == a & category_other == b),
+            post(lift_draws(pick(everything()), a, b)),
+            .groups = "drop") %>%
+  mutate(pair = label(hood, a, b), .before = 1)
+
+pmap_dfr(targets, lift_table) %>%
+  kable(digits = 3, col.names = c("Pair", "Group", "Castro position", "n", "Both",
+                                  "Lift [95% CrI]", "P(lift > 1)"))
+```
+
+## Lift comparisons
+
+Ratio of lifts between two sets of participants: 1 = same association, 2 = twice as strong in the first-named set. Except for the order comparison, all use Castro-first responses. *Insiders* are residents of the neighborhood being described.
+
+```{r}
+ratio <- function(d1, d2, a, b) post(lift_draws(d1, a, b) / lift_draws(d2, a, b))
+
+contrasts_for <- function(hood, a, b) {
+  ins <- insiders[[hood]]
+  bind_rows(
+    "Insiders: Castro first vs. second" = ratio(grp(hood, ins, 1), grp(hood, ins, 2), a, b),
+    "Castro residents vs. insiders"     = ratio(grp(hood, "castro_res"), grp(hood, ins), a, b),
+    "Castro visitors vs. insiders"      = ratio(grp(hood, "castro_vis"), grp(hood, ins), a, b),
+    "Castro residents vs. visitors"     = ratio(grp(hood, "castro_res"), grp(hood, "castro_vis"), a, b),
+    .id = "comparison") %>%
+    mutate(pair = label(hood, a, b), .before = 1)
+}
+
+pmap_dfr(targets, contrasts_for) %>%
+  kable(digits = 3, col.names = c("Pair", "Comparison", "Lift ratio [95% CrI]", "P(ratio > 1)"))
+```
+
+## Category distributions
+
+Do two sets of participants use categories at different rates overall? BF > 3 = they differ, BF < 1/3 = they don't. With 24 categories the test is biased towards "no difference". Insider/outsider comparisons use Castro-first responses only.
+
+```{r}
+dist_tests <- list(
+  "Marina residents on Marina: 2nd − 1st"    = by_order("marina_res",  "marina"),
+  "Mission residents on Mission: 2nd − 1st"  = by_order("mission_res", "mission"),
+  "Marina residents on Castro: 2nd − 1st"    = by_order("marina_res",  "castro"),
+  "Mission residents on Castro: 2nd − 1st"   = by_order("mission_res", "castro"),
+  "Marina: insiders − Castro residents"      = by_group("marina",  "castro_res", "marina_res"),
+  "Marina: insiders − Castro visitors"       = by_group("marina",  "castro_vis", "marina_res"),
+  "Marina: Castro visitors − residents"      = by_group("marina",  "castro_res", "castro_vis"),
+  "Mission: insiders − Castro residents"     = by_group("mission", "castro_res", "mission_res"),
+  "Mission: insiders − Castro visitors"      = by_group("mission", "castro_vis", "mission_res"),
+  "Mission: Castro visitors − residents"     = by_group("mission", "castro_res", "castro_vis"),
+  "Check, Castro residents: Mission − Marina next" = by_next("castro_res"),
+  "Check, Castro visitors: Mission − Marina next"  = by_next("castro_vis")
+)
+
+tibble(comparison = names(dist_tests), bf = map_dbl(dist_tests, "BF10")) %>%
+  mutate(evidence = case_when(bf > 3 ~ "differ", bf < 1/3 ~ "no broad difference", TRUE ~ "inconclusive"),
+         bf = if_else(bf >= 1, sprintf("%.1f", bf), sprintf("1/%.0f", 1 / bf))) %>%
+  kable(col.names = c("Comparison", "BF10", "Evidence"))
+```
+
+## Category shifts
+Categories that shift with at least 95% probability in one direction, in percentage points, in the direction the comparison names.
+
+```{r}
+map_dfr(dist_tests, "shifts", .id = "comparison") %>%
+  filter(P_above >= .95 | P_above <= .05) %>%
+  arrange(fct_inorder(comparison), P_above) %>%
+  kable(digits = 3, col.names = c("Comparison", "Category", "Change [95% CrI]", "P(increase)"))
+```
